@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xenz0r | TikTok Creator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #010101, #121212, #252525);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff0050, #00f2ea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .tiktok-icon {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff0050, #00f2ea);
+            border-radius: 50%;
+            position: relative;
+            margin: 20px auto;
+            animation: rotate 8s linear infinite;
+        }
+
+        .tiktok-icon:before {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 8px solid white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .tiktok-icon:after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 12px solid white;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            top: 50%;
+            left: 50%;
+            transform: translate(-30%, -50%);
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 0, 80, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ff0050;
+        }
+
+        .card p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #ff0050, #00f2ea);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 0, 80, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 0, 80, 0.5);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(45deg, #ff0050, #00f2ea);
+            transform: scale(1.1);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 0, 80, 0.2);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .floating-element:nth-child(2n) {
+            background: rgba(0, 242, 234, 0.2);
+            width: 20px;
+            height: 20px;
+            animation-duration: 20s;
+        }
+
+        .floating-element:nth-child(3n) {
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            animation-duration: 25s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate(100vw, 100vh) rotate(360deg);
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 3rem;
+            }
+            
+            .content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="top: 10%; left: 5%;"></div>
+        <div class="floating-element" style="top: 20%; left: 80%;"></div>
+        <div class="floating-element" style="top: 50%; left: 10%;"></div>
+        <div class="floating-element" style="top: 70%; left: 70%;"></div>
+        <div class="floating-element" style="top: 30%; left: 50%;"></div>
+        <div class="floating-element" style="top: 80%; left: 30%;"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="logo">Xenz0r</h1>
+            <div class="tiktok-icon"></div>
+            <p class="tagline">Создаю контент, который затягивает</p>
+        </header>
+
+        <div class="content">
+            <div class="card">
+                <h3>Мой YouTube</h3>
+                <p>Подписывайся на мой YouTube канал, где я делюсь бэкстейджами и эксклюзивным контентом!</p>
+                <a href="https://www.youtube.com/Xenz0r1337" class="btn" target="_blank">Xenz0r1337</a>
+            </div>
+
+            <div class="card">
+                <h3>Мой Telegram</h3>
+                <p>Присоединяйся к моему Telegram каналу, чтобы быть в курсе всех новостей и общаться со мной!</p>
+                <a href="https://t.me/xenzor0" class="btn" target="_blank">@xenzor0</a>
+            </div>
+
+            <div class="card">
+                <h3>Мой TikTok</h3>
+                <p>Смотри мои лучшие видео в TikTok, где я создаю трендовый контент каждый день!</p>
+                <a href="#" class="btn">Подписаться</a>
+            </div>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.youtube.com/Xenz0r1337" class="social-link" target="_blank">
+                <i>YT</i>
+            </a>
+            <a href="https://t.me/xenzor0" class="social-link" target="_blank">
+                <i>TG</i>
+            </a>
+            <a href="#" class="social-link">
+                <i>TT</i>
+            </a>
+        </div>
+
+        <footer>
+            <p>© 2023 Xenz0r. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Создание плавающих элементов
+        document.addEventListener('DOMContentLoaded', function() {
+            const floatingContainer = document.querySelector('.floating-elements');
+            
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                
+                // Случайная позиция
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                
+                element.style.top = `${top}%`;
+                element.style.left = `${left}%`;
+                
+                // Случайная задержка анимации
+                const delay = Math.random() * 20;
+                element.style.animationDelay = `${delay}s`;
+                
+                floatingContainer.appendChild(element);
+            }
+            
+            // Анимация появления карточек
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s, transform 0.5s';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 300 + (index * 200));
+            });
+        });
+    </script>
+</body>
+</html>
